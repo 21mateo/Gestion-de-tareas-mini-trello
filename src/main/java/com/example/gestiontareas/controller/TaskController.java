@@ -3,6 +3,7 @@ package com.example.gestiontareas.controller;
 import com.example.gestiontareas.model.Task;
 import com.example.gestiontareas.service.TaskService;
 import org.springframework.http.ResponseEntity;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,12 +24,13 @@ public class TaskController {
     }
 
     @PostMapping
-    public ResponseEntity<Task> createTask(@RequestBody Task task) {
+    public ResponseEntity<Task> createTask(@Valid @RequestBody Task task) {
         return ResponseEntity.ok(taskService.createTask(task));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Task> updateTask(@PathVariable Long id, @RequestBody Task updatedTask) {
+    public ResponseEntity<Task> updateTask(@PathVariable Long id,
+                                       @Valid @RequestBody Task updatedTask) {
         try {
             return ResponseEntity.ok(taskService.updateTask(id, updatedTask));
         } catch (RuntimeException e) {

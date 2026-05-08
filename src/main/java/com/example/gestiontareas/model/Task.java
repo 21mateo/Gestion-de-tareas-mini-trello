@@ -3,6 +3,8 @@ package com.example.gestiontareas.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.*;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Data
 @NoArgsConstructor
@@ -29,9 +31,4 @@ public class Task {
 
     private LocalDateTime createdAt;
 
-    public enum TaskStatus {
-        PENDING,
-        IN_PROGRESS,
-        COMPLETED
-    }
 }
