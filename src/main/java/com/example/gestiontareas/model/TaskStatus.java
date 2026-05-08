@@ -1,0 +1,1 @@
+Create TaskStatus enum for task states.
